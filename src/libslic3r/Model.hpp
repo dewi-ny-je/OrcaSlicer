@@ -454,6 +454,9 @@ public:
     ModelVolume*            add_volume(TriangleMesh &&mesh, ModelVolumeType type = ModelVolumeType::MODEL_PART, bool modify_to_center_geometry = true);
     ModelVolume*            add_volume(const ModelVolume &volume, ModelVolumeType type = ModelVolumeType::INVALID);
     ModelVolume*            add_volume(const ModelVolume &volume, TriangleMesh &&mesh);
+    // Adds a volume for a mesh given in this object's coordinates, such as the result of a mesh boolean of its parts.
+    // The volume stays where the mesh is. It takes the config, type, material and transformation of source.
+    ModelVolume*            add_volume_from_object_mesh(const ModelVolume &source, TriangleMesh &&mesh);
     ModelVolume*            add_volume_with_shared_mesh(const ModelVolume &other, ModelVolumeType type = ModelVolumeType::MODEL_PART);
     // Adds an empty painted modifier sharing the mesh and the transformation of a model part.
     ModelVolume*            add_painted_modifier(const ModelVolume &host);
@@ -1581,14 +1584,7 @@ public:
     void get_arrange_polygon(void *arrange_polygon, const Slic3r::DynamicPrintConfig &config = Slic3r::DynamicPrintConfig()) const;
 
     // Apply the arrange result on the ModelInstance
-    void apply_arrange_result(const Vec2d& offs, double rotation)
-    {
-        // write the transformation data into the model instance
-        set_rotation(Z, rotation);
-        set_offset(X, unscale<double>(offs(X)));
-        set_offset(Y, unscale<double>(offs(Y)));
-        this->object->invalidate_bounding_box();
-    }
+    void apply_arrange_result(const Vec2d& offs, double rotation);
 
     ModelInstanceEPrintVolumeState calc_print_volume_state(const BuildVolume& build_volume) const;
 
